@@ -1,0 +1,54 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.tasktracker'
+version = '1.0-SNAPSHOT'
+
+java {
+    sourceCompatibility = '8'
+    targetCompatibility = '8'
+}
+
+application {
+    mainClass = 'tasktracker.TaskCLI'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.9.2'
+    testImplementation 'org.junit.jupiter:junit-jupiter-params:5.9.2'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.9.2'
+    testImplementation 'org.mockito:mockito-core:4.11.0'
+    testImplementation 'org.mockito:mockito-junit-jupiter:4.11.0'
+}
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events "passed", "skipped", "failed"
+        exceptionFormat "full"
+    }
+}
+
+// Task para ejecutar con argumentos desde línea de comandos
+task runWithArgs(type: JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'tasktracker.TaskCLI'
+    if (project.hasProperty('args')) {
+        args = project.property('args').split(',')
+    }
+}
+
+// Configurar la codificación
+compileJava {
+    options.encoding = 'UTF-8'
+}
+
+compileTestJava {
+    options.encoding = 'UTF-8'
+}
